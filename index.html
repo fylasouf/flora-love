@@ -83,7 +83,11 @@ const core=new THREE.Mesh(new THREE.SphereGeometry(.18,24,16),mat('#b70e4e',.25)
 // fine stamens at the heart
 for(let j=0;j<18;j++){let a=j*2.4;const s=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),gold);s.position.set(Math.cos(a)*(.08+(j%3)*.025),.13,Math.sin(a)*(.08+(j%3)*.025));bloom.add(s)}
 // stem and calyx
-const stemEnd=new THREE.Vector3(position[0]*.18,-2.15,position[2]*.18);const top=new THREE.Vector3(0,-.04,0);const stem=tube([stemEnd,new THREE.Vector3(0,-1.2,0),new THREE.Vector3(0,-.5,0),top],.045,stemMat,28);flower.add(stem);
+const stemEnd=new THREE.Vector3(
+  position[0]*.18,
+  -2.15-position[1],
+  position[2]*.18
+);const top=new THREE.Vector3(0,-.04,0);const stem=tube([stemEnd,new THREE.Vector3(0,-1.2,0),new THREE.Vector3(0,-.5,0),top],.045,stemMat,28);flower.add(stem);
 const calyx=new THREE.Mesh(new THREE.ConeGeometry(.28,.42,7),leafMat);calyx.position.y=-.2;calyx.rotation.x=Math.PI;flower.add(calyx);
 for(let q=0;q<3;q++){let a=q*2.1;addLeaf(flower,new THREE.Vector3(0,-.85-q*.32,0),new THREE.Vector3(Math.cos(a)*.8,.3,Math.sin(a)*.8),.85+(q%2)*.2,q%2)}
 return bloom}
